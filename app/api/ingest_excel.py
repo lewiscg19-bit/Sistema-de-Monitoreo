@@ -1,7 +1,9 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 import pandas as pd
 from app.services.normalizer import normalize_record
-from app.services.persistence import save_record 
+from app.services.persistence import save_record
+from app.logs.logger import log_ingestion
+from app.kafka.producer import publish_event
 
 router = APIRouter(prefix="/ingest", tags=["Ingesta Excel"])
 
@@ -36,10 +38,28 @@ def ingest_excel(file: UploadFile = File(...)):
                 value=float(row["Valor"]),
                 source="excel"
             )
+
             save_record(normalized)
+            publish_event("alertas-financieras", normalized)
+
+            log_ingestion(
+                source="excel",
+                entity_id=normalized["entity_id"],
+                variable_code=normalized["variable_code"],
+                status="SUCCESS"
+            )
+
             records.append(normalized)
-        except Exception:
-            continue  # fila inválida → se ignora (defendible)
+
+        except Exception as e:
+            log_ingestion(
+                source="excel",
+                entity_id=str(row.get("CIF", "UNKNOWN")),
+                variable_code=str(row.get("Variable", "UNKNOWN")),
+                status="ERROR",
+                message=str(e)
+            )
+            continue
 
     return {
         "records_processed": len(records),
