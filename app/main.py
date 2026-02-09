@@ -4,6 +4,7 @@ from app.api.ingest_api import router as external_pull_router
 from app.api.ingest_excel import router as excel_router
 from app.routes import catalog
 from fastapi.middleware.cors import CORSMiddleware
+from app.api import data_viewer
 
 app = FastAPI(
     title="Sistema de Monitoreo de Datos Financieros",
@@ -24,3 +25,4 @@ app.include_router(ingest_router)
 app.include_router(external_pull_router)
 app.include_router(excel_router)
 app.include_router(catalog.router)
+app.include_router(data_viewer.router)

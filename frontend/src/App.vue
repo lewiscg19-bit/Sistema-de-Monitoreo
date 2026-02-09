@@ -3,6 +3,7 @@ import IngestForm from "./components/IngestForm.vue"
 import ExcelUpload from "./components/ExcelUpload.vue"
 import ExternalIngest from "./components/ExternalIngest.vue"
 import MonitoringView from "./components/MonitoringView.vue"
+import DataViewer from "./components/DataViewer.vue"
 </script>
 
 <template>
