@@ -34,42 +34,70 @@ async function search() {
   }
 }
 </script>
-
 <template>
-  <h2>Monitoreo de datos</h2>
+  <div class="monitoring-container">
+    <h2 class="monitoring-title">Monitoreo de datos</h2>
 
-  <input v-model="filters.entity_id" placeholder="CIF" />
-  <input v-model="filters.period" placeholder="Periodo" />
+    <div class="filters">
+      <input
+        class="filter-input"
+        v-model="filters.entity_id"
+        placeholder="CIF"
+      />
 
-  <select v-model="filters.variable_name">
-    <option value="">-- Selecciona variable --</option>
-    <option
-      v-for="v in variables"
-      :key="v"
-      :value="v"
+      <input
+        class="filter-input"
+        v-model="filters.period"
+        placeholder="Periodo"
+      />
+
+      <select
+        class="filter-select"
+        v-model="filters.variable_name"
+      >
+        <option value="">-- Selecciona variable --</option>
+        <option
+          v-for="v in variables"
+          :key="v"
+          :value="v"
+        >
+          {{ v }}
+        </option>
+      </select>
+
+      <button class="filter-button" @click="search">
+        Consultar
+      </button>
+    </div>
+
+    <p v-if="loading" class="loading-text">Cargando...</p>
+
+    <table
+      v-if="results.length"
+      class="results-table"
     >
-      {{ v }}
-    </option>
-  </select>
+      <thead>
+        <tr>
+          <th>CIF</th>
+          <th>Periodo</th>
+          <th>Variable</th>
+          <th>Valor</th>
+          <th>Fuente</th>
+        </tr>
+      </thead>
 
-  <button @click="search">Consultar</button>
-
-  <p v-if="loading">Cargando...</p>
-
-  <table v-if="results.length" border="1" cellpadding="5">
-    <tr>
-      <th>CIF</th>
-      <th>Periodo</th>
-      <th>Variable</th>
-      <th>Valor</th>
-      <th>Fuente</th>
-    </tr>
-    <tr v-for="row in results" :key="row.entity_id + row.variable_code">
-      <td>{{ row.entity_id }}</td>
-      <td>{{ row.period }}</td>
-      <td>{{ row.variable_name }}</td>
-      <td>{{ row.value }}</td>
-      <td>{{ row.source }}</td>
-    </tr>
-  </table>
+      <tbody>
+        <tr
+          v-for="row in results"
+          :key="row.entity_id + row.variable_code"
+        >
+          <td>{{ row.entity_id }}</td>
+          <td>{{ row.period }}</td>
+          <td>{{ row.variable_name }}</td>
+          <td>{{ row.value }}</td>
+          <td>{{ row.source }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>

@@ -1,13 +1,28 @@
 <template>
-  <div>
-    <h2>Ingesta API Externa</h2>
-    <button @click="runIngest">Ejecutar ingesta</button>
+  <div class="api-ingestion-container">
+    <h2 class="api-ingestion-title">Ingesta API Externa</h2>
 
-    <p v-if="result">
-      Registros procesados: {{ result.records_processed }}
-    </p>
+    <div class="api-card">
+      <button
+        class="api-run-button"
+        @click="runIngest"
+      >
+        Ejecutar ingesta
+      </button>
+
+      <p
+        v-if="result"
+        class="api-result"
+      >
+        Registros procesados: 
+        <span class="api-result-value">
+          {{ result.records_processed }}
+        </span>
+      </p>
+    </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref } from "vue";

@@ -1,14 +1,27 @@
 <template>
-  <div class="card">
-    <h2>📊 Ingesta desde Excel</h2>
+  <div class="excel-ingestion-container">
+    <h2 class="excel-ingestion-title">📊 Ingesta desde Excel</h2>
 
-    <input type="file" accept=".xlsx" @change="onFileChange" />
+    <div class="excel-card">
+      <input
+        class="file-input"
+        type="file"
+        accept=".xlsx"
+        @change="onFileChange"
+      />
 
-    <button @click="uploadExcel" :disabled="!file">
-      Subir Excel
-    </button>
+      <button
+        class="upload-button"
+        @click="uploadExcel"
+        :disabled="!file"
+      >
+        Subir Excel
+      </button>
 
-    <p v-if="message">{{ message }}</p>
+      <p v-if="message" class="upload-message">
+        {{ message }}
+      </p>
+    </div>
   </div>
 </template>
 

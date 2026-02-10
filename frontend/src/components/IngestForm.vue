@@ -1,21 +1,33 @@
 <template>
-  <div>
-    <h2>Ingesta Manual</h2>
+  <div class="manual-ingestion-container">
+    <h2 class="manual-ingestion-title">Ingesta Manual</h2>
 
-    <form @submit.prevent="submitForm">
-      <div>
-        <label>CIF</label>
-        <input v-model="form.entity_id" required />
+    <form class="manual-form" @submit.prevent="submitForm">
+      <div class="form-group">
+        <label class="form-label">CIF</label>
+        <input
+          class="form-input"
+          v-model="form.entity_id"
+          required
+        />
       </div>
 
-      <div>
-        <label>Periodo</label>
-        <input v-model="form.period" required />
+      <div class="form-group">
+        <label class="form-label">Periodo</label>
+        <input
+          class="form-input"
+          v-model="form.period"
+          required
+        />
       </div>
 
-      <div>
-        <label>Variable</label>
-        <select v-model="form.variable_name" required>
+      <div class="form-group">
+        <label class="form-label">Variable</label>
+        <select
+          class="form-select"
+          v-model="form.variable_name"
+          required
+        >
           <option disabled value="">Seleccione una variable</option>
           <option
             v-for="v in variables"
@@ -27,20 +39,26 @@
         </select>
       </div>
 
-      <div>
-        <label>Valor</label>
+      <div class="form-group">
+        <label class="form-label">Valor</label>
         <input
-         v-model.number="form.value" 
-         type="number" 
-         step="any"
-         placeholder="Valor"
-         required />
+          class="form-input"
+          v-model.number="form.value"
+          type="number"
+          step="any"
+          placeholder="Valor"
+          required
+        />
       </div>
 
-      <button type="submit">Enviar</button>
+      <button class="submit-button" type="submit">
+        Enviar
+      </button>
     </form>
 
-    <p v-if="message">{{ message }}</p>
+    <p v-if="message" class="form-message">
+      {{ message }}
+    </p>
   </div>
 </template>
 
