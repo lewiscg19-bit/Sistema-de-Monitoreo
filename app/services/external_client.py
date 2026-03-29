@@ -7,7 +7,7 @@ def fetch_external_data():
     response = requests.get(
         EXTERNAL_API_URL,
         timeout=10,
-        proxies={"http": None, "https": None}  # 👈 CLAVE
+        proxies={"http": None, "https": None}  
     )
     response.raise_for_status()
     payload = response.json()
