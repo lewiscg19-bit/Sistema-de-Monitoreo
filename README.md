@@ -39,7 +39,7 @@ Antes de ejecutar el sistema debe tener instalado:
 
 ## Clonar repositorio
 ```bash
-git clone URL_DEL_REPOSITORIO 
+git clone https://github.com/lewiscg19-bit/Sistema-de-Monitoreo 
 cd Sistema-de-Monitoreo
 ```
 
@@ -156,7 +156,7 @@ cd kafka_2.13-3.6.1
  ```bash
  pip install locust
  ```
- 
+
 ```bash
 locust
 ```
